@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab1.MainPage"
+             Title="Картка контакту">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="15"
+                             MaximumWidthRequest="500"
+                             HorizontalOptions="Fill">
+
+            <Label Text="Новий контакт"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Ім'я та прізвище *" FontSize="14" FontAttributes="Bold" />
+                <Entry x:Name="NameEntry"
+                       Placeholder="Наприклад: Іван Петренко" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Номер телефону *" FontSize="14" FontAttributes="Bold" />
+                <Entry x:Name="PhoneEntry"
+                       Placeholder="+380XXXXXXXXX"
+                       Keyboard="Telephone" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Категорія контакту" FontSize="14" FontAttributes="Bold" />
+                <Picker x:Name="CategoryPicker" Title="Оберіть категорію">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Робота</x:String>
+                            <x:String>Навчання</x:String>
+                            <x:String>Сім'я</x:String>
+                            <x:String>Друзі</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Switch x:Name="FavoriteSwitch" />
+                <Label Text="Додати до обраних"
+                       VerticalOptions="Center"
+                       FontSize="15" />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                <Button Grid.Column="0"
+                        Text="Зберегти"
+                        Clicked="OnSaveClicked"
+                        BackgroundColor="#512BD4"
+                        TextColor="White" />
+
+                <Button Grid.Column="1"
+                        Text="Очистити"
+                        Clicked="OnClearClicked"
+                        BackgroundColor="#6E6E6E"
+                        TextColor="White" />
+            </Grid>
+
+            <Border x:Name="ResultBorder"
+                    IsVisible="False"
+                    Padding="15"
+                    Margin="0,10,0,0"
+                    Stroke="#512BD4"
+                    StrokeThickness="1.5">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Збережена картка:"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#512BD4" />
+                    <Label x:Name="ResultLabel"
+                           FontSize="15"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

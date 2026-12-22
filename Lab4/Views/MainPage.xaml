@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab4.Views.MainPage"
+             Title="Контакти (REST API)">
+
+    <Grid Padding="15"
+          RowDefinitions="Auto,Auto,Auto,Auto,*,Auto"
+          RowSpacing="10">
+
+        <!-- Заголовок та кнопки дій -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <Label Text="Список контактів"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="1"
+                    Text="Оновити (GET)"
+                    Command="{Binding LoadCommand}"
+                    BackgroundColor="#6E6E6E"
+                    TextColor="White" />
+            <Button Grid.Column="2"
+                    Text="+ Додати"
+                    Clicked="OnAddClicked"
+                    BackgroundColor="#512BD4"
+                    TextColor="White" />
+        </Grid>
+
+        <!-- Адреса REST API -->
+        <Label Grid.Row="1"
+               Text="{Binding ApiBaseUrl, StringFormat='Endpoint: {0}'}"
+               FontSize="12"
+               TextColor="#555555" />
+
+        <!-- Пошук -->
+        <SearchBar Grid.Row="2"
+                   Placeholder="Пошук за ім'ям, email, телефоном або компанією..."
+                   Text="{Binding SearchQuery}" />
+
+        <!-- Індикатор завантаження -->
+        <ActivityIndicator Grid.Row="3"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="#512BD4"
+                           HorizontalOptions="Center" />
+
+        <!-- Список контактів з REST API -->
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Contacts}"
+                        EmptyView="Немає завантажених контактів. Натисніть «Оновити (GET)».">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12" Margin="0,5" Stroke="#CCCCCC" StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                <Label Text="{Binding Name}" FontSize="17" FontAttributes="Bold" />
+                                <Label Text="{Binding Email}" FontSize="13" TextColor="#444444" />
+                                <Label Text="{Binding Phone}" FontSize="13" />
+                                <Label Text="{Binding CompanyName, StringFormat='Компанія: {0}'}"
+                                       FontSize="12"
+                                       TextColor="#512BD4" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Деталі"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="#512BD4"
+                                    TextColor="White"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnDetailsClicked" />
+
+                            <Button Grid.Column="2"
+                                    Text="Видалити"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="#C0392B"
+                                    TextColor="White"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Статус останнього HTTP-запиту -->
+        <Border Grid.Row="5" Padding="10,7" Stroke="#CCCCCC" StrokeThickness="1">
+            <Label Text="{Binding LastStatus}"
+                   FontSize="12"
+                   TextColor="#333333"
+                   LineBreakMode="WordWrap" />
+        </Border>
+    </Grid>
+</ContentPage>

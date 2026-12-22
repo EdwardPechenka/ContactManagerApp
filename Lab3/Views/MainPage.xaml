@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab3.Views.MainPage"
+             Title="Мої контакти (SQLite)">
+
+    <Grid Padding="15"
+          RowDefinitions="Auto,Auto,Auto,*,Auto"
+          RowSpacing="10">
+
+        <!-- Привітання з Preferences -->
+        <Border Grid.Row="0" Padding="12" Stroke="#512BD4" StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8" />
+            </Border.StrokeShape>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Label x:Name="UserLabel"
+                       Grid.Column="0"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#512BD4"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="Змінити ім'я"
+                        Clicked="OnChangeUserNameClicked"
+                        BackgroundColor="#6E6E6E"
+                        TextColor="White"
+                        FontSize="13" />
+            </Grid>
+        </Border>
+
+        <!-- Заголовок та кнопка додавання -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Label Text="Список контактів"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="1"
+                    Text="+ Додати контакт"
+                    Clicked="OnAddClicked"
+                    BackgroundColor="#512BD4"
+                    TextColor="White" />
+        </Grid>
+
+        <!-- Пошук (додатковий функціонал) -->
+        <SearchBar Grid.Row="2"
+                   Placeholder="Пошук за ім'ям, телефоном або поштою..."
+                   Text="{Binding SearchQuery}" />
+
+        <!-- Список записів з SQLite -->
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Contacts}"
+                        EmptyView="База даних порожня. Додайте перший контакт!">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12" Margin="0,5" Stroke="#CCCCCC" StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding Phone}" FontSize="14" />
+                                <Label Text="{Binding Email}" FontSize="13" TextColor="#555555" />
+                                <Label Text="{Binding Address}" FontSize="12" TextColor="#777777" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Деталі / Змінити"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="#512BD4"
+                                    TextColor="White"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnEditClicked" />
+
+                            <Button Grid.Column="2"
+                                    Text="Видалити"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="#C0392B"
+                                    TextColor="White"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Шлях до локального файлу contacts.db3 -->
+        <Label Grid.Row="4"
+               Text="{Binding DatabasePath, StringFormat='БД: {0}'}"
+               FontSize="11"
+               TextColor="#666666"
+               LineBreakMode="MiddleTruncation" />
+    </Grid>
+</ContentPage>

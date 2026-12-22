@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab3.Views.ContactDetailsPage"
+             Title="Деталі та редагування">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="14"
+                             MaximumWidthRequest="500"
+                             HorizontalOptions="Fill">
+            <Label Text="Редагування контакту"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label x:Name="IdLabel"
+                   FontSize="13"
+                   TextColor="#512BD4"
+                   HorizontalOptions="Center" />
+
+            <Entry x:Name="NameEntry" Placeholder="Ім'я та прізвище *" />
+            <Entry x:Name="PhoneEntry" Placeholder="Номер телефону *" Keyboard="Telephone" />
+            <Entry x:Name="EmailEntry" Placeholder="Електронна пошта" Keyboard="Email" />
+            <Entry x:Name="AddressEntry" Placeholder="Адреса" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                <Button Grid.Column="0"
+                        Text="Зберегти зміни"
+                        Clicked="OnSaveChangesClicked"
+                        BackgroundColor="#512BD4"
+                        TextColor="White" />
+                <Button Grid.Column="1"
+                        Text="Повернутися"
+                        Clicked="OnBackClicked"
+                        BackgroundColor="#6E6E6E"
+                        TextColor="White" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

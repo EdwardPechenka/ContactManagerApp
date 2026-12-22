@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab2.Views.AboutPage"
+             Title="Про застосунок">
+
+    <VerticalStackLayout Padding="25"
+                         Spacing="15"
+                         MaximumWidthRequest="500"
+                         VerticalOptions="Center"
+                         HorizontalOptions="Fill">
+
+        <Label Text="{Binding ApplicationName}"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding ApplicationDescription}"
+               FontSize="16"
+               HorizontalTextAlignment="Center" />
+
+        <Label Text="{Binding ApplicationVersion}"
+               FontSize="14"
+               TextColor="#512BD4"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding AuthorInfo}"
+               FontSize="14"
+               HorizontalTextAlignment="Center" />
+
+        <Button Text="Повернутися"
+                Command="{Binding BackCommand}"
+                Margin="0,10,0,0" />
+
+    </VerticalStackLayout>
+</ContentPage>

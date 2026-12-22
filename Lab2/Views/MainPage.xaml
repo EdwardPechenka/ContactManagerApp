@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab2.Views.MainPage"
+             Title="Головна">
+
+    <VerticalStackLayout Padding="25"
+                         Spacing="16"
+                         MaximumWidthRequest="480"
+                         VerticalOptions="Center"
+                         HorizontalOptions="Fill">
+
+        <Label Text="{Binding PageTitle}"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding WelcomeMessage}"
+               FontSize="16"
+               HorizontalTextAlignment="Center" />
+
+        <Border Padding="12" Stroke="#512BD4" StrokeThickness="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8" />
+            </Border.StrokeShape>
+            <Label Text="{Binding ContactsCountText}"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#512BD4"
+                   HorizontalOptions="Center" />
+        </Border>
+
+        <Button Text="Переглянути контакти"
+                Command="{Binding OpenContactsCommand}"
+                BackgroundColor="#512BD4"
+                TextColor="White" />
+
+        <Button Text="Додати контакт"
+                Command="{Binding OpenAddContactCommand}" />
+
+        <Button Text="Про застосунок"
+                Command="{Binding OpenAboutCommand}"
+                BackgroundColor="#6E6E6E"
+                TextColor="White" />
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab2.Views.ContactsPage"
+             Title="Мої контакти">
+
+    <Grid Padding="15" RowDefinitions="Auto,*" RowSpacing="12">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Label Text="Список контактів"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="1"
+                    Text="+ Додати"
+                    Command="{Binding AddCommand}"
+                    BackgroundColor="#512BD4"
+                    TextColor="White" />
+        </Grid>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Contacts}"
+                        EmptyView="Список контактів порожній">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="12" Margin="0,5" Stroke="#CCCCCC" StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                <HorizontalStackLayout Spacing="6">
+                                    <Label Text="{Binding Name}" FontSize="17" FontAttributes="Bold" />
+                                    <Label Text="★"
+                                           TextColor="#D99B00"
+                                           FontSize="16"
+                                           IsVisible="{Binding IsFavorite}" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Phone}" FontSize="14" />
+                                <Label Text="{Binding Email}" FontSize="13" TextColor="#666666" />
+                                <Label Text="{Binding Category, StringFormat='Категорія: {0}'}"
+                                       FontSize="12"
+                                       TextColor="#512BD4" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Змінити"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="#512BD4"
+                                    TextColor="White"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditCommand}"
+                                    CommandParameter="{Binding .}" />
+
+                            <Button Grid.Column="2"
+                                    Text="Видалити"
+                                    VerticalOptions="Center"
+                                    BackgroundColor="#C0392B"
+                                    TextColor="White"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
